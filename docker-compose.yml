@@ -1,0 +1,34 @@
+version: "3.8"
+
+services:
+  postgres_Adithya_Raihan_Pratama: 
+    image: postgres:15-alpine 
+    container_name: postgres_Adithya_Raihan_Pratama 
+
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+
+    ports:
+      - "22113:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  pgadmin_Adithya_Raiha_Pratama: 
+    image: dpage/pgadmin4 
+    container_name: pgadmin_Adithya_Raiha_Pratama
+
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@gmail.com
+      PGADMIN_DEFAULT_PASSWORD: pgadminPASS 
+
+    ports:
+      - "44113:80"
+
+    depends_on:
+      - postgres_Adithya_Raihan_Pratama
+
+volumes:
+  postgres_data:
